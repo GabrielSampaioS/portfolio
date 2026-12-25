@@ -1,173 +1,111 @@
 ---
 layout: default
 ---
-{% assign ui = site.data.ui %}
-{% assign pu = ui.project %}
+{% comment %}
+  Página de projeto: abertura + capítulos numerados, lidos em sequência, e a passagem para o próximo projeto.
+  Cada capítulo é um arquivo _includes/project/chapter-<id>.html; a ordem vem de project/chapters.html
+  e os títulos de _data/ui.yml (project.chapters).
+{% endcomment %}
+{% assign pu = site.data.ui.project %}
+{% include project/chapters.html %}
 {% assign all = site.projetos | sort: "order" %}
 {% for p in all %}{% if p.url == page.url %}{% assign idx = forloop.index0 %}{% assign pos = forloop.index %}{% endif %}{% endfor %}
 {% if idx > 0 %}{% assign prev_i = idx | minus: 1 %}{% assign prev = all[prev_i] %}{% endif %}
 {% assign next_i = idx | plus: 1 %}
 {% assign next = all[next_i] %}
 
-<article class="py-16 md:py-20 space-y-12">
+<article class="project">
 
-  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 pb-4 font-mono text-xs">
-    <a href="{{ '/' | relative_url }}#projects" class="text-neutral-200 hover:text-[#F4E0A5] transition uppercase tracking-widest flex items-center gap-2 min-h-[44px]">
-      <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span> {{ pu.back }}
-    </a>
-    <span class="text-neutral-300 uppercase tracking-widest">{{ pu.ref }} // {% if pos < 10 %}0{% endif %}{{ pos }} / {% if all.size < 10 %}0{% endif %}{{ all.size }}</span>
-  </div>
-
-  <header class="space-y-5 max-w-4xl">
-    <span class="font-mono text-xs text-[#F4E0A5] uppercase tracking-widest font-bold block">{{ page.modal.category }}</span>
-    <h1 class="font-display text-4xl sm:text-6xl leading-[1.05] font-bold text-white tracking-tight uppercase">{{ page.title }}</h1>
-    <p class="font-body text-lg text-neutral-300 leading-relaxed">{{ page.summary }}</p>
-
-    <div class="flex flex-wrap items-center gap-3 pt-2">
-      <span class="font-mono text-[11px] uppercase tracking-widest bg-[#171717] text-neutral-100 px-2.5 py-1 border border-neutral-600">{{ page.badge }}</span>
-      {% if page.private %}
-      <span class="font-mono text-[11px] uppercase tracking-widest text-[#F4E0A5] px-2.5 py-1 border border-[#C5A059] inline-flex items-center gap-1.5">
-        <span class="material-symbols-outlined text-sm" aria-hidden="true">lock</span> {{ pu.private }}
-      </span>
-      {% endif %}
-      {% if page.repo %}
-      <a href="{{ page.repo }}" target="_blank" rel="noopener noreferrer" class="brass-cta px-5 py-2 min-h-[44px] font-mono text-xs uppercase tracking-widest font-bold transition flex items-center gap-2">
-        {{ pu.repo }} <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
-      </a>
-      {% endif %}
-      {% if page.demo %}
-      <a href="{{ page.demo }}" target="_blank" rel="noopener noreferrer" class="px-5 py-2 min-h-[44px] border border-neutral-500 text-white font-mono text-xs uppercase tracking-widest font-semibold hover:border-[#C5A059] hover:bg-[#171717] transition flex items-center gap-2">
-        {{ pu.demo }} <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
-      </a>
-      {% endif %}
-    </div>
-    {% if page.private_note %}<p class="font-body text-sm text-neutral-300 leading-relaxed border-l-2 border-[#C5A059] pl-4">{{ page.private_note }}</p>{% endif %}
-  </header>
-
-  {% include project/facts.html %}
-  {% include project/toc.html %}
-
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-
-    <div class="lg:col-span-8 space-y-8 min-w-0">
-      <section id="escopo" class="bw-frame bg-[#171717] p-6 sm:p-8 space-y-3">
-        <h2 class="font-mono text-xs uppercase tracking-wider text-[#F4E0A5] font-bold">{{ pu.scope }}</h2>
-        <p class="font-body text-sm sm:text-base text-neutral-200 leading-relaxed">{{ page.modal.description }}</p>
-      </section>
-
-      <section class="bw-frame bg-[#171717] p-6 sm:p-8 space-y-3">
-        <h2 class="font-mono text-xs uppercase tracking-wider text-[#F4E0A5] font-bold">{{ pu.solution }}</h2>
-        <p class="font-body text-sm sm:text-base text-neutral-200 leading-relaxed">{{ page.modal.solution }}</p>
-      </section>
-
-      <section class="border-l-2 border-[#C5A059] pl-5 space-y-2">
-        <h2 class="font-mono text-[11px] text-[#F4E0A5] uppercase tracking-wider font-semibold">{{ pu.highlight }}</h2>
-        <p class="font-body text-sm sm:text-base text-[#F2F0EB] leading-relaxed">{{ page.highlight }}</p>
-      </section>
-
-      {% include project/architecture.html %}
-      {% include project/flows.html %}
-      {% include project/choices.html %}
-
-      {% if page.decisions %}
-      <section id="decisoes" class="space-y-4">
-        <h2 class="font-mono text-xs uppercase tracking-wider text-[#F4E0A5] font-bold">{{ pu.decisions }}</h2>
-        {% for d in page.decisions %}
-        <div class="bw-frame bg-[#171717] p-6 space-y-3">
-          <h3 class="font-headline text-lg font-bold text-white">{{ d.title }}</h3>
-          <dl class="space-y-2 font-body text-sm text-neutral-200 leading-relaxed">
-            <div><dt class="inline font-mono text-[11px] uppercase tracking-wider text-[#C5A059]">{{ pu.decision_problem }}:</dt> <dd class="inline">{{ d.problem }}</dd></div>
-            <div><dt class="inline font-mono text-[11px] uppercase tracking-wider text-[#C5A059]">{{ pu.decision_choice }}:</dt> <dd class="inline">{{ d.decision }}</dd></div>
-            <div><dt class="inline font-mono text-[11px] uppercase tracking-wider text-[#C5A059]">{{ pu.decision_result }}:</dt> <dd class="inline">{{ d.consequence }}</dd></div>
-          </dl>
-        </div>
-        {% endfor %}
-      </section>
-      {% endif %}
-
-      {% include project/quality.html %}
-
-      {% if page.status %}
-      <section id="estado" class="bw-frame bg-[#171717] p-6 sm:p-8 space-y-5">
-        <h2 class="font-mono text-xs uppercase tracking-wider text-[#F4E0A5] font-bold">{{ pu.status }}</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div class="space-y-2">
-            <h3 class="font-mono text-[11px] uppercase tracking-wider text-white font-bold">{{ pu.done }}</h3>
-            <ul class="space-y-1.5 font-body text-sm text-neutral-200">
-              {% for i in page.status.done %}<li class="flex gap-2"><span class="text-[#85E0AD]" aria-hidden="true">✓</span><span>{{ i }}</span></li>{% endfor %}
-            </ul>
-          </div>
-          <div class="space-y-2">
-            <h3 class="font-mono text-[11px] uppercase tracking-wider text-white font-bold">{{ pu.planned }}</h3>
-            <ul class="space-y-1.5 font-body text-sm text-neutral-200">
-              {% for i in page.status.planned %}<li class="flex gap-2"><span class="text-[#C5A059]" aria-hidden="true">○</span><span>{{ i }}</span></li>{% endfor %}
-            </ul>
-          </div>
-        </div>
-      </section>
-      {% endif %}
-
-      {% if page.examples %}
-      <section class="space-y-4">
-        <h2 class="font-mono text-xs uppercase tracking-wider text-[#F4E0A5] font-bold">{{ pu.examples }}</h2>
-        {% for ex in page.examples %}
-        <div class="bw-frame bg-[#171717] p-6 space-y-3">
-          <h3 class="font-mono text-xs text-white font-bold">{{ ex.title }}</h3>
-          <div class="font-mono text-[11px] uppercase tracking-wider text-[#C5A059]">{{ pu.request }}</div>
-          <pre class="code-block"><code>{{ ex.request | escape }}</code></pre>
-          <div class="font-mono text-[11px] uppercase tracking-wider text-[#C5A059]">{{ pu.response }}</div>
-          <pre class="code-block"><code>{{ ex.response | escape }}</code></pre>
-        </div>
-        {% endfor %}
-      </section>
-      {% endif %}
-
-      {% assign body = content | strip %}
-      {% if body != "" %}
-      <div class="project-body">
-        {{ content }}
-      </div>
-      {% endif %}
+  <header class="opening">
+    <div class="opening-bar">
+      <a href="{{ '/' | relative_url }}#projects"><span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span> {{ pu.back }}</a>
+      <span>{{ pu.ref }} // {% if pos < 10 %}0{% endif %}{{ pos }} / {% if all.size < 10 %}0{% endif %}{{ all.size }}</span>
     </div>
 
-    <aside class="lg:col-span-4">
-      <div class="space-y-6 lg:sticky lg:top-36">
-        <div class="bw-frame deco-stepped-corner bg-[#171717] p-6 space-y-4">
-          <h2 class="font-mono text-xs uppercase tracking-wider text-[#F4E0A5] font-bold border-b border-neutral-800 pb-3">{{ pu.components }}</h2>
-          <div class="flex flex-wrap gap-2 font-mono text-xs">
-            {% for t in page.modal.techs %}
-            <span class="px-2.5 py-1 bg-black border border-neutral-700 text-white">{{ t }}</span>
-            {% endfor %}
-          </div>
-        </div>
-        {% if page.evidence %}
-        <div class="bw-frame bg-[#171717] p-6 space-y-3">
-          <h2 class="font-mono text-xs uppercase tracking-wider text-[#F4E0A5] font-bold border-b border-neutral-800 pb-3">{{ pu.evidence }}</h2>
-          <ul class="space-y-2 font-mono text-xs">
-            {% for e in page.evidence %}
-            <li><a href="{{ e.url }}" target="_blank" rel="noopener noreferrer" class="text-neutral-100 hover:text-[#F4E0A5] underline underline-offset-4 decoration-neutral-600 break-words">{{ e.label }}</a></li>
-            {% endfor %}
-          </ul>
+    <div class="opening-grid">
+      <div class="space-y-6 min-w-0">
+        <span class="opening-kicker">{{ page.modal.category }}</span>
+        <h1 class="font-display text-4xl sm:text-6xl leading-[1.04] font-bold text-white tracking-tight uppercase">{{ page.title }}</h1>
+        <p class="font-body text-lg text-neutral-300 leading-relaxed max-w-2xl">{{ page.summary }}</p>
+        {% if page.private_note %}
+        <p class="opening-private"><span class="material-symbols-outlined" aria-hidden="true">lock</span><span>{{ page.private_note }}</span></p>
+        {% endif %}
+        {% if page.repo or page.demo %}
+        <div class="flex flex-wrap items-center gap-3">
+          {% if page.repo %}
+          <a href="{{ page.repo }}" target="_blank" rel="noopener noreferrer" class="brass-cta px-6 py-3 min-h-[44px] font-mono text-xs uppercase tracking-widest font-bold transition flex items-center gap-2">
+            {{ pu.repo }} <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
+          </a>
+          {% endif %}
+          {% if page.demo %}
+          <a href="{{ page.demo }}" target="_blank" rel="noopener noreferrer" class="px-6 py-3 min-h-[44px] border border-neutral-500 text-white font-mono text-xs uppercase tracking-widest font-semibold hover:border-[#C5A059] hover:bg-[#171717] transition flex items-center gap-2">
+            {{ pu.demo }} <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
+          </a>
+          {% endif %}
         </div>
         {% endif %}
       </div>
-    </aside>
-  </div>
 
-  <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-neutral-800 pt-8 font-mono text-xs" aria-label="{{ pu.projects_nav }}">
-    {% if prev %}
-    <a href="{{ prev.url | relative_url }}" class="bw-frame bg-[#171717] p-5 hover:border-[#C5A059] transition block">
-      <span class="text-neutral-300 uppercase tracking-widest block pb-1">← {{ pu.prev }}</span>
-      <span class="font-headline text-base font-bold text-white">{{ prev.title }}</span>
-    </a>
-    {% else %}<span></span>{% endif %}
+      <div class="bw-frame deco-stepped-corner plaque">
+        <h2 class="ch-h3">{{ pu.highlight }}</h2>
+        <p>{{ page.highlight }}</p>
+        {% if page.facts %}
+        <dl class="facts">
+          {% for f in page.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+        </dl>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% for c in chapters %}
+  {% assign ch_n = forloop.index %}
+  {% assign ch = pu.chapters[c] %}
+  <section id="{{ c }}" class="chapter" aria-labelledby="t-{{ c }}">
+    <div class="chapter-n" aria-hidden="true"><span>0{{ ch_n }}</span></div>
+    <div class="chapter-body">
+      <h2 id="t-{{ c }}" class="chapter-title"><span>{{ ch.short }}</span>{{ ch.title }}</h2>
+      {% case c %}
+        {% when "escopo" %}{% include project/chapter-escopo.html %}
+        {% when "arquitetura" %}{% include project/chapter-arquitetura.html %}
+        {% when "fluxos" %}{% include project/chapter-fluxos.html %}
+        {% when "decisoes" %}{% include project/chapter-decisoes.html %}
+        {% when "qualidade" %}{% include project/chapter-qualidade.html %}
+        {% when "estado" %}{% include project/chapter-estado.html %}
+      {% endcase %}
+    </div>
+  </section>
+  {% endfor %}
+
+  {% assign body = content | strip %}
+  {% if body != "" %}<div class="project-body py-12">{{ content }}</div>{% endif %}
+
+  <nav class="next-project" aria-label="{{ pu.projects_nav }}">
     {% if next %}
-    <a href="{{ next.url | relative_url }}" class="bw-frame bg-[#171717] p-5 hover:border-[#C5A059] transition block sm:text-right">
-      <span class="text-neutral-300 uppercase tracking-widest block pb-1">{{ pu.next }} →</span>
-      <span class="font-headline text-base font-bold text-white">{{ next.title }}</span>
+    <a href="{{ next.url | relative_url }}" class="next-main">
+      <span class="ch-h3">{{ pu.next_project }}</span>
+      <strong>{{ next.title }} <span aria-hidden="true">→</span></strong>
+      <span class="next-summary">{{ next.summary }}</span>
+    </a>
+    {% else %}
+    <a href="{{ '/' | relative_url }}#contact" class="next-main">
+      <span class="ch-h3">{{ pu.end_kicker }}</span>
+      <strong>{{ pu.end_title }} <span aria-hidden="true">→</span></strong>
     </a>
     {% endif %}
+    <div class="next-links">
+      {% if prev %}<a href="{{ prev.url | relative_url }}">← {{ prev.title }}</a>{% endif %}
+      <a href="{{ '/' | relative_url }}#projects">{{ pu.all_projects }}</a>
+    </div>
   </nav>
 </article>
+
+<dialog id="diagram-dialog" class="diagram-dialog" aria-labelledby="diagram-dialog-title">
+  <div class="diagram-dialog-bar">
+    <p id="diagram-dialog-title"></p>
+    <button type="button" data-close aria-label="{{ pu.diagram_close }}"><span aria-hidden="true">✕</span></button>
+  </div>
+  <div class="diagram-dialog-canvas" tabindex="0"></div>
+</dialog>
 
 <script src="{{ '/assets/js/diagrams.js' | relative_url }}" defer></script>

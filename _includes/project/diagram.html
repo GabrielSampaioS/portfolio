@@ -8,7 +8,7 @@
   <div class="diagram-canvas" role="group" tabindex="0" aria-label="{{ include.d.caption | default: include.d.title | escape }}">
     <pre class="diagram-source" data-diagram>{{ include.d.diagram | escape }}</pre>
   </div>
-  <p class="diagram-hint" aria-hidden="true">{{ site.data.ui.project.diagram_hint }}</p>
+  <button type="button" class="diagram-open" hidden>{{ site.data.ui.project.diagram_open }} <span aria-hidden="true">⤢</span></button>
   {% if include.d.caption %}<figcaption>{{ include.d.caption }}</figcaption>{% endif %}
 </figure>
 {% endif %}

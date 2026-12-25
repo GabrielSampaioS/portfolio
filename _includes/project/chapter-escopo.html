@@ -1,0 +1,14 @@
+<div class="split">
+  <div>
+    <h3 class="ch-h3">{{ pu.scope }}</h3>
+    <p class="ch-text">{{ page.modal.description }}</p>
+  </div>
+  <div class="split-main">
+    <h3 class="ch-h3">{{ pu.solution }}</h3>
+    <p class="ch-text">{{ page.modal.solution }}</p>
+  </div>
+</div>
+<div>
+  <h3 class="ch-h3">{{ pu.components }}</h3>
+  <ul class="stack">{% for t in page.modal.techs %}<li>{{ t }}</li>{% endfor %}</ul>
+</div>

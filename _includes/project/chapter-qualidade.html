@@ -1,0 +1,8 @@
+<div class="flow">
+  <div class="flow-text">
+    <p class="ch-text">{{ page.quality.text }}</p>
+    {% if page.quality.diagram and page.quality.items %}{% include project/checklist.html items=page.quality.items mark="✓" done=true %}{% endif %}
+  </div>
+  {% if page.quality.diagram %}{% include project/diagram.html d=page.quality %}
+  {% else %}{% include project/checklist.html items=page.quality.items mark="✓" done=true %}{% endif %}
+</div>

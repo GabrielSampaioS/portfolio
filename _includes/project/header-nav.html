@@ -1,0 +1,16 @@
+{% comment %} Menu do topo nas páginas de projeto: os capítulos do projeto no lugar das seções da home. {% endcomment %}
+{% include project/chapters.html %}
+{% assign pu = site.data.ui.project %}
+{% if include.mobile %}
+<nav class="lg:hidden flex gap-2 overflow-x-auto px-6 pb-3 font-mono text-[12px] uppercase tracking-widest no-scrollbar" aria-label="{{ pu.toc }}">
+  {% for c in chapters %}<a href="#{{ c }}" data-spy="{{ c }}" class="nav-chip shrink-0 px-4">{{ pu.chapters[c].short }}</a>{% endfor %}
+</nav>
+{% else %}
+<nav class="hidden lg:flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider" aria-label="{{ pu.toc }}">
+  {% for c in chapters %}
+  <a href="#{{ c }}" data-spy="{{ c }}" class="elevator-floor-btn px-3 py-2 flex items-center gap-2 whitespace-nowrap hover:text-white">
+    <span class="floor-jewel" aria-hidden="true"></span><span>0{{ forloop.index }}. {{ pu.chapters[c].short }}</span>
+  </a>
+  {% endfor %}
+</nav>
+{% endif %}

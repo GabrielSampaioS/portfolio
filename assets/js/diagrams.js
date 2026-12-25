@@ -4,7 +4,7 @@
 (function () {
   var SRC = 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js';
   var SRI = 'sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2';
-  var MIN_SCALE = 0.8; // abaixo disso o texto fica pequeno: o diagrama passa a rolar na horizontal
+  var MIN_SCALE = 0.74; // abaixo disso o texto fica pequeno: o diagrama passa a rolar na horizontal
 
   var sources = Array.prototype.slice.call(document.querySelectorAll('[data-diagram]'));
   if (!sources.length) return;
@@ -53,6 +53,21 @@
     er: { useMaxWidth: false }
   };
 
+  // Janela "Ampliar diagrama"
+  var dialog = document.getElementById('diagram-dialog');
+  if (dialog) {
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
+    });
+  }
+  function enlarge(svg, width, label) {
+    var copy = svg.cloneNode(true);
+    copy.style.width = copy.style.minWidth = copy.style.maxWidth = Math.round(width * 1.25) + 'px';
+    dialog.querySelector('#diagram-dialog-title').textContent = label;
+    dialog.querySelector('.diagram-dialog-canvas').replaceChildren(copy);
+    dialog.showModal();
+  }
+
   function load() {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
@@ -79,6 +94,12 @@
       svg.style.minWidth = Math.round(width * MIN_SCALE) + 'px';
       pre.replaceWith(box);
       var canvas = box.parentNode;
+      var fig = canvas.closest('figure');
+      var btn = fig.querySelector('.diagram-open');
+      if (dialog && dialog.showModal && btn) {
+        btn.hidden = false;
+        btn.addEventListener('click', function () { enlarge(svg, width, canvas.getAttribute('aria-label')); });
+      }
       var check = function () { canvas.classList.toggle('is-scrollable', canvas.scrollWidth > canvas.clientWidth + 1); };
       check();
       window.addEventListener('resize', check);

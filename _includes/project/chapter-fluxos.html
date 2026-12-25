@@ -1,0 +1,24 @@
+{% for f in page.flows %}
+<div class="flow">
+  <div class="flow-text">
+    <span class="flow-n">{{ ch_n }}.{{ forloop.index }}</span>
+    <h3 class="flow-title">{{ f.title }}</h3>
+    <p class="ch-text">{{ f.text }}</p>
+  </div>
+  {% include project/diagram.html d=f %}
+</div>
+{% endfor %}
+{% for ex in page.examples %}
+<div class="flow">
+  <div class="flow-text">
+    <span class="flow-n">{{ pu.examples }}</span>
+    <h3 class="flow-title">{{ ex.title }}</h3>
+  </div>
+  <div class="space-y-3 min-w-0">
+    <div class="ch-h3">{{ pu.request }}</div>
+    <pre class="code-block"><code>{{ ex.request | escape }}</code></pre>
+    <div class="ch-h3">{{ pu.response }}</div>
+    <pre class="code-block"><code>{{ ex.response | escape }}</code></pre>
+  </div>
+</div>
+{% endfor %}
