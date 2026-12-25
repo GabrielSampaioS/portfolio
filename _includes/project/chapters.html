@@ -1,0 +1,11 @@
+{%- comment -%}
+  Define `chapters`: os capítulos que ESTE projeto tem, na ordem de leitura (usado no menu do topo e no layout).
+  A numeração 01, 02... sai daqui: sem o campo no front matter, o capítulo some e os seguintes são renumerados.
+{%- endcomment -%}
+{%- assign chapters = "escopo" -%}
+{%- if page.architecture -%}{%- assign chapters = chapters | append: ",arquitetura" -%}{%- endif -%}
+{%- if page.flows -%}{%- assign chapters = chapters | append: ",fluxos" -%}{%- endif -%}
+{%- if page.decisions or page.choices -%}{%- assign chapters = chapters | append: ",decisoes" -%}{%- endif -%}
+{%- if page.quality -%}{%- assign chapters = chapters | append: ",qualidade" -%}{%- endif -%}
+{%- if page.status -%}{%- assign chapters = chapters | append: ",estado" -%}{%- endif -%}
+{%- assign chapters = chapters | split: "," -%}

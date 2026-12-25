@@ -1,5 +1,5 @@
 /* Navegação: destaca a seção atual (scrollspy), centraliza o atalho ativo no celular
-   e mostra o progresso de rolagem. Nas páginas de projeto só o progresso é usado. */
+   e mostra o progresso de rolagem. Nas páginas de projeto as seções são os capítulos. */
 (function () {
   var header = document.getElementById('site-header');
   var bar = document.getElementById('scroll-progress');

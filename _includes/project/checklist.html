@@ -1,0 +1,3 @@
+<ul class="checklist{% if include.done %} is-done{% endif %}">
+  {% for i in include.items %}<li><span aria-hidden="true">{{ include.mark }}</span><span>{{ i }}</span></li>{% endfor %}
+</ul>

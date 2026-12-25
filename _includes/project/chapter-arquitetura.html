@@ -1,0 +1,12 @@
+<p class="ch-text ch-lead">{{ page.architecture.text }}</p>
+{% include project/diagram.html d=page.architecture %}
+{% if page.layers %}
+<div>
+  <h3 class="ch-h3">{{ pu.layers }}</h3>
+  <ol class="layers">
+    {% for l in page.layers %}
+    <li><strong>{{ l.name | escape }}</strong><span>{{ l.text }}</span></li>
+    {% endfor %}
+  </ol>
+</div>
+{% endif %}

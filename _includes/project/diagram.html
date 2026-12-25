@@ -1,0 +1,14 @@
+{% comment %}
+  Diagrama Mermaid com legenda. Uso: {% raw %}{% include project/diagram.html d=item %}{% endraw %}
+  d.diagram = código Mermaid (texto) | d.caption = legenda, que também descreve o diagrama para leitores de tela.
+  Quem desenha é assets/js/diagrams.js. Sem JavaScript, o código do diagrama continua legível.
+{% endcomment %}
+{% if include.d.diagram %}
+<figure class="diagram">
+  <div class="diagram-canvas" role="group" tabindex="0" aria-label="{{ include.d.caption | default: include.d.title | escape }}">
+    <pre class="diagram-source" data-diagram>{{ include.d.diagram | escape }}</pre>
+  </div>
+  <button type="button" class="diagram-open" hidden>{{ site.data.ui.project.diagram_open }} <span aria-hidden="true">⤢</span></button>
+  {% if include.d.caption %}<figcaption>{{ include.d.caption }}</figcaption>{% endif %}
+</figure>
+{% endif %}

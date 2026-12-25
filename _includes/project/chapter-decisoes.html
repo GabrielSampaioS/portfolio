@@ -1,0 +1,22 @@
+{% if page.decisions %}
+<div class="decisions">
+  {% for d in page.decisions %}
+  <article>
+    <h3 class="flow-title">{{ d.title }}</h3>
+    <dl>
+      <div><dt>{{ pu.decision_problem }}</dt><dd>{{ d.problem }}</dd></div>
+      <div class="is-choice"><dt>{{ pu.decision_choice }}</dt><dd>{{ d.decision }}</dd></div>
+      <div class="is-result"><dt>{{ pu.decision_result }}</dt><dd>{{ d.consequence }}</dd></div>
+    </dl>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+{% if page.choices %}
+<div>
+  <h3 class="ch-h3">{{ pu.choices }}</h3>
+  <dl class="choices">
+    {% for c in page.choices %}<div><dt>{{ c.tech }}</dt><dd>{{ c.why }}</dd></div>{% endfor %}
+  </dl>
+</div>
+{% endif %}

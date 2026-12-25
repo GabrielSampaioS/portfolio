@@ -130,19 +130,31 @@ project:
   scope: "Escopo e objetivo"
   solution: "Solução de arquitetura"
   highlight: "Destaque de arquitetura"
-  decisions: "Decisões técnicas"
   decision_problem: "Problema"
   decision_choice: "Decisão"
   decision_result: "Consequência"
-  status: "Estado atual do projeto"
   done: "Implementado"
   planned: "Planejado (ainda não implementado)"
-  layers: "Arquitetura em camadas"
+  layers: "Responsabilidade de cada parte"
   examples: "Exemplos de requisição e resposta"
   request: "Requisição"
   response: "Resposta"
   evidence: "Evidências no repositório"
   components: "Componentes técnicos"
-  prev: "Anterior"
-  next: "Próximo"
   projects_nav: "Navegação entre projetos"
+  choices: "Escolhas de tecnologia"
+  toc: "Capítulos do projeto"
+  diagram_open: "Ampliar diagrama"
+  diagram_close: "Fechar"
+  next_project: "Próximo projeto"
+  all_projects: "Ver todos os projetos"
+  end_kicker: "Você chegou ao último projeto"
+  end_title: "Vamos conversar"
+  # Capítulos da página de projeto: short = menu do topo, title = título grande da seção
+  chapters:
+    escopo: { short: "Visão geral", title: "O problema e a solução" }
+    arquitetura: { short: "Arquitetura", title: "Como as partes se encaixam" }
+    fluxos: { short: "Fluxos", title: "O caminho dos dados" }
+    decisoes: { short: "Decisões", title: "Por que foi feito assim" }
+    qualidade: { short: "Testes", title: "Como o código é verificado" }
+    estado: { short: "Estado", title: "Onde o projeto está hoje" }

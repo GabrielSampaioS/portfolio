@@ -1,0 +1,18 @@
+<div class="split split-even">
+  <div>
+    <h3 class="ch-h3">{{ pu.done }}</h3>
+    {% include project/checklist.html items=page.status.done mark="✓" done=true %}
+  </div>
+  <div class="split-main">
+    <h3 class="ch-h3">{{ pu.planned }}</h3>
+    {% include project/checklist.html items=page.status.planned mark="○" %}
+  </div>
+</div>
+{% if page.evidence %}
+<div>
+  <h3 class="ch-h3">{{ pu.evidence }}</h3>
+  <ul class="evidence">
+    {% for e in page.evidence %}<li><a href="{{ e.url }}" target="_blank" rel="noopener noreferrer"><span>{{ e.label }}</span><span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span></a></li>{% endfor %}
+  </ul>
+</div>
+{% endif %}

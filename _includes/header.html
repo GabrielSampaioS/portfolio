@@ -1,11 +1,8 @@
 {% assign p = site.data.profile %}
 {% assign ui = site.data.ui %}
 {% assign home = '/' | relative_url %}
-{% assign proj_nav = p.nav | where: "id", "projects" | first %}
 {% if page.floor %}
   {% assign floor_now = page.floor %}
-{% elsif page.collection == "projetos" %}
-  {% assign floor_now = proj_nav.floor %}
 {% else %}
   {% assign floor_now = p.hero_floor %}
 {% endif %}
@@ -24,10 +21,11 @@
           <a href="{{ home }}#hero" class="font-headline text-base sm:text-lg font-bold tracking-widest uppercase text-white hover:text-[#F4E0A5] transition block">{{ p.name }}</a>
           <span class="hidden xl:inline-block font-mono text-[11px] text-[#C5A059] border border-[#C5A059]/30 px-1.5 bg-black uppercase tracking-wider">{{ p.header_badge }}</span>
         </div>
-        <span class="hidden sm:block font-mono text-[11px] text-neutral-400 uppercase tracking-widest truncate">{{ p.role_short }}</span>
+        <span class="hidden sm:block font-mono text-[11px] text-neutral-400 uppercase tracking-widest truncate">{% if page.collection == "projetos" %}{{ page.title }}{% else %}{{ p.role_short }}{% endif %}</span>
       </div>
     </div>
 
+    {% if page.collection == "projetos" %}{% include project/header-nav.html %}{% else %}
     <!-- Desktop: mostrador de andar + botões -->
     <div class="hidden md:flex items-center gap-5">
       <div class="elevator-dial-indicator px-3 py-1.5 flex items-center gap-2.5 font-mono text-xs" aria-hidden="true">
@@ -54,8 +52,10 @@
         {% endfor %}
       </nav>
     </div>
+    {% endif %}
   </div>
 
+  {% if page.collection == "projetos" %}{% include project/header-nav.html mobile=true %}{% else %}
   <!-- Celular: atalhos rolaveis, com a seção atual destacada -->
   <nav class="md:hidden flex gap-2 overflow-x-auto px-6 pb-3 font-mono text-[12px] uppercase tracking-widest no-scrollbar" aria-label="{{ ui.site.shortcuts_nav }}">
     <a href="{{ home }}#hero" data-spy="hero" data-floor="{{ p.hero_floor }}" class="nav-chip shrink-0 px-4">{{ ui.site.home }}</a>
@@ -63,6 +63,7 @@
     <a href="{{ home }}#{{ item.id }}" data-spy="{{ item.id }}" data-floor="{{ item.floor }}" class="nav-chip shrink-0 px-4">{{ item.short | default: item.label }}</a>
     {% endfor %}
   </nav>
+  {% endif %}
 
   <div class="deco-fluted-line"></div>
   <div id="scroll-progress" class="absolute bottom-0 left-0 h-[2px] bg-[#F4E0A5]" style="width:0" aria-hidden="true"></div>
