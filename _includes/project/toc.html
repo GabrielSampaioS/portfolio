@@ -1,0 +1,10 @@
+{% assign pu = site.data.ui.project %}
+<nav class="project-toc" aria-label="{{ pu.toc }}">
+  <a href="#escopo">{{ pu.toc_scope }}</a>
+  {% if page.architecture %}<a href="#arquitetura">{{ pu.toc_architecture }}</a>{% endif %}
+  {% if page.flows %}<a href="#fluxos">{{ pu.toc_flows }}</a>{% endif %}
+  {% if page.choices %}<a href="#escolhas">{{ pu.toc_choices }}</a>{% endif %}
+  {% if page.decisions %}<a href="#decisoes">{{ pu.toc_decisions }}</a>{% endif %}
+  {% if page.quality %}<a href="#qualidade">{{ pu.toc_quality }}</a>{% endif %}
+  {% if page.status %}<a href="#estado">{{ pu.toc_status }}</a>{% endif %}
+</nav>

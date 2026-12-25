@@ -1,0 +1,10 @@
+{% if page.facts %}
+<dl class="facts">
+  {% for f in page.facts %}
+  <div class="fact">
+    <dt>{{ f.label }}</dt>
+    <dd>{{ f.value }}</dd>
+  </div>
+  {% endfor %}
+</dl>
+{% endif %}

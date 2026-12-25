@@ -1,0 +1,13 @@
+{% assign pu = site.data.ui.project %}
+{% if page.flows %}
+<section id="fluxos" class="space-y-5">
+  <h2 class="project-h2">{{ pu.flows }}</h2>
+  {% for f in page.flows %}
+  <div class="bw-frame bg-[#171717] p-5 sm:p-8 space-y-5">
+    <h3 class="font-headline text-lg font-bold text-white">{{ f.title }}</h3>
+    <p class="project-text">{{ f.text }}</p>
+    {% include project/diagram.html d=f %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}

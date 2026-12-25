@@ -25,6 +25,11 @@ layout: default
 
     <div class="flex flex-wrap items-center gap-3 pt-2">
       <span class="font-mono text-[11px] uppercase tracking-widest bg-[#171717] text-neutral-100 px-2.5 py-1 border border-neutral-600">{{ page.badge }}</span>
+      {% if page.private %}
+      <span class="font-mono text-[11px] uppercase tracking-widest text-[#F4E0A5] px-2.5 py-1 border border-[#C5A059] inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">lock</span> {{ pu.private }}
+      </span>
+      {% endif %}
       {% if page.repo %}
       <a href="{{ page.repo }}" target="_blank" rel="noopener noreferrer" class="brass-cta px-5 py-2 min-h-[44px] font-mono text-xs uppercase tracking-widest font-bold transition flex items-center gap-2">
         {{ pu.repo }} <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
@@ -36,12 +41,16 @@ layout: default
       </a>
       {% endif %}
     </div>
+    {% if page.private_note %}<p class="font-body text-sm text-neutral-300 leading-relaxed border-l-2 border-[#C5A059] pl-4">{{ page.private_note }}</p>{% endif %}
   </header>
+
+  {% include project/facts.html %}
+  {% include project/toc.html %}
 
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
 
-    <div class="lg:col-span-8 space-y-8">
-      <section class="bw-frame bg-[#171717] p-6 sm:p-8 space-y-3">
+    <div class="lg:col-span-8 space-y-8 min-w-0">
+      <section id="escopo" class="bw-frame bg-[#171717] p-6 sm:p-8 space-y-3">
         <h2 class="font-mono text-xs uppercase tracking-wider text-[#F4E0A5] font-bold">{{ pu.scope }}</h2>
         <p class="font-body text-sm sm:text-base text-neutral-200 leading-relaxed">{{ page.modal.description }}</p>
       </section>
@@ -56,22 +65,12 @@ layout: default
         <p class="font-body text-sm sm:text-base text-[#F2F0EB] leading-relaxed">{{ page.highlight }}</p>
       </section>
 
-      {% if page.layers %}
-      <section class="bw-frame bg-[#171717] p-6 sm:p-8 space-y-4">
-        <h2 class="font-mono text-xs uppercase tracking-wider text-[#F4E0A5] font-bold">{{ pu.layers }}</h2>
-        <ol class="space-y-2 font-mono text-xs">
-          {% for l in page.layers %}
-          <li class="flex gap-3 border border-neutral-700 bg-black p-3">
-            <span class="text-[#C5A059] font-bold shrink-0">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-            <span><strong class="text-white">{{ l.name }}</strong><span class="text-neutral-300"> — {{ l.text }}</span></span>
-          </li>
-          {% endfor %}
-        </ol>
-      </section>
-      {% endif %}
+      {% include project/architecture.html %}
+      {% include project/flows.html %}
+      {% include project/choices.html %}
 
       {% if page.decisions %}
-      <section class="space-y-4">
+      <section id="decisoes" class="space-y-4">
         <h2 class="font-mono text-xs uppercase tracking-wider text-[#F4E0A5] font-bold">{{ pu.decisions }}</h2>
         {% for d in page.decisions %}
         <div class="bw-frame bg-[#171717] p-6 space-y-3">
@@ -86,8 +85,10 @@ layout: default
       </section>
       {% endif %}
 
+      {% include project/quality.html %}
+
       {% if page.status %}
-      <section class="bw-frame bg-[#171717] p-6 sm:p-8 space-y-5">
+      <section id="estado" class="bw-frame bg-[#171717] p-6 sm:p-8 space-y-5">
         <h2 class="font-mono text-xs uppercase tracking-wider text-[#F4E0A5] font-bold">{{ pu.status }}</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div class="space-y-2">
@@ -168,3 +169,5 @@ layout: default
     {% endif %}
   </nav>
 </article>
+
+<script src="{{ '/assets/js/diagrams.js' | relative_url }}" defer></script>
