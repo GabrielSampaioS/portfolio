@@ -374,7 +374,7 @@ html:has(.project) { scroll-padding-top: 6.5rem; }
   .layers { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); column-gap: 1.75rem; }
 }
 @media (min-width: 1024px) {
-  html:has(.project) { scroll-padding-top: 8rem; }
+  html:has(.project) { scroll-padding-top: 7.25rem; }
   .opening-grid { grid-template-columns: 7fr 5fr; gap: 4rem; }
   .opening { padding-bottom: 5.5rem; }
   .chapter { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 3rem; padding: 0; border-top: 0; }
