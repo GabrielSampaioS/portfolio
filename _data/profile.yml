@@ -47,9 +47,6 @@ narrative_tags:
   - "SQL Server & PostgreSQL"
   - "Automação de Processos & VBA"
 
-# Planejado nos próprios projetos, ainda sem implementação: aparece como "em estudo", nunca como competência.
-studying: [Redis (cache e lock distribuído), RabbitMQ (filas), Zod (validação), Testes de carga]
-
 # Contato
 contact:
   email: "gabrielssampaio42@gmail.com"

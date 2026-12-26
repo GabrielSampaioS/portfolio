@@ -49,10 +49,6 @@
     {% endfor %}
   </ul>
 
-  {% if site.data.profile.studying %}
-  <p class="font-mono text-xs text-neutral-200 border border-dashed border-neutral-600 p-4 leading-relaxed"><span class="text-[#F4E0A5] font-bold uppercase tracking-wider">{{ ui.skills.studying }}</span> {{ site.data.profile.studying | join: " • " }}</p>
-  {% endif %}
-
   {% if site.data.stats.show %}
   <a href="{{ '/atividade/' | relative_url }}" class="inline-flex items-center gap-2 min-h-[44px] font-mono text-xs uppercase tracking-widest font-bold text-[#F4E0A5] hover:text-white transition">
     {{ ui.activity.link }} <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
