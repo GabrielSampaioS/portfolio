@@ -9,7 +9,7 @@
   icon: code
   tier: principal
   items: [TypeScript, JavaScript (ES6+), SQL]
-  used_in: [LedgerFlow, Cinema Reservation System]
+  used_in: [WMS, LedgerFlow, Cinema Reservation System]
 
 - title: RUNTIME & APIs
   subtitle: SERVIÇOS & PROTOCOLOS
@@ -17,15 +17,15 @@
   icon: dns
   tier: principal
   items: [Node.js, Express, APIs REST, Middlewares, Autenticação JWT]
-  used_in: [LedgerFlow, Cinema Reservation System]
+  used_in: [WMS, LedgerFlow, Cinema Reservation System]
 
 - title: BANCOS DE DADOS
   subtitle: PERSISTÊNCIA & MODELAGEM
   tag: DADOS
   icon: database
   tier: principal
-  items: [PostgreSQL, MongoDB, Prisma ORM, Mongoose, SQL Server]
-  used_in: [Cinema (PostgreSQL + Prisma), LedgerFlow (MongoDB), BoerSoft (SQL Server)]
+  items: [PostgreSQL, MongoDB, Prisma ORM, Drizzle ORM, Mongoose, SQL Server]
+  used_in: [WMS (PostgreSQL + Drizzle), Cinema (PostgreSQL + Prisma), LedgerFlow (MongoDB), BoerSoft (SQL Server)]
 
 - title: ARQUITETURA
   subtitle: PADRÕES DE SISTEMA
@@ -33,7 +33,7 @@
   icon: account_tree
   tier: principal
   items: [Clean Architecture, DDD, Event Sourcing, Repository & DTO, Strategy & Factory, SOLID]
-  used_in: [LedgerFlow, Cinema Reservation System]
+  used_in: [WMS, LedgerFlow, Cinema Reservation System]
 
 - title: TESTES & QUALIDADE
   subtitle: VERIFICAÇÃO
@@ -41,7 +41,7 @@
   icon: rule
   tier: principal
   items: [Testes E2E, Testes de integração, Testes unitários, Node.js Test Runner, Supertest, ESLint, Postman]
-  used_in: [LedgerFlow (unit, integração e E2E), Cinema (E2E)]
+  used_in: ["WMS (unit, integração e E2E)", "LedgerFlow (unit, integração e E2E)", Cinema (E2E)]
 
 - title: DEVOPS & INFRA
   subtitle: PIPELINES & CONTÊINERES
@@ -49,7 +49,7 @@
   icon: developer_board
   tier: principal
   items: [Docker, Docker Compose, GitHub Actions (CI), Nginx, Git / GitHub, Linux]
-  used_in: [LedgerFlow (CI e Nginx com 2 instâncias), Cinema (Docker Compose)]
+  used_in: [WMS (CI e Docker), LedgerFlow (CI e Nginx com 2 instâncias), Cinema (Docker Compose)]
 
 - title: PRODUÇÃO & SUPORTE
   subtitle: SLA & IMPLANTAÇÃO
@@ -72,8 +72,8 @@
   tag: COMPLEMENTAR
   icon: web
   tier: complementar
-  items: [HTML5, CSS3, JavaScript, Design responsivo]
-  used_in: [Máximo Motorsport]
+  items: [Angular, HTML5, CSS3, JavaScript, Design responsivo]
+  used_in: [WMS (Angular), Máximo Motorsport]
 
 - title: IA & DADOS
   subtitle: EM ESTUDO
