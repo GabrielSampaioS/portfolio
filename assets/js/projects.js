@@ -1,11 +1,7 @@
-/* Filtro de categorias dos projetos + larguras da barra do LeetCode (data-width, sem Liquid dentro de style). */
+/* Filtro de categorias dos projetos. */
 (function () {
   var ACTIVE = ['bg-white', 'text-black', 'border-white'];
   var INACTIVE = ['bg-[#171717]', 'text-neutral-200', 'border-neutral-600'];
-
-  document.querySelectorAll('.bar-seg').forEach(function (el) {
-    el.style.width = (parseFloat(el.getAttribute('data-width')) || 0) + '%';
-  });
 
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.category-btn'));
   if (!buttons.length) return;

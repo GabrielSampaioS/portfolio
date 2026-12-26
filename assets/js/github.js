@@ -3,6 +3,11 @@
    - Repositórios, linguagens, PRs e reviews: API oficial (api.github.com, sem token: 60 req/h por IP)
    Tudo fica em cache no localStorage por 6 horas para não estourar o limite. */
 (function () {
+  // Larguras da barra do LeetCode (data-width, sem Liquid dentro de style)
+  document.querySelectorAll('.bar-seg').forEach(function (el) {
+    el.style.width = (parseFloat(el.getAttribute('data-width')) || 0) + '%';
+  });
+
   var root = document.getElementById('github-activity');
   if (!root) return;
 

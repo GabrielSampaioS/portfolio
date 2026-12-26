@@ -64,6 +64,9 @@ skills:
 activity:
   kicker: "ARQUIVO DE ATIVIDADE // CONSTÂNCIA & RESOLUÇÃO DE PROBLEMAS"
   title: "Atividade & Estatísticas"
+  back: "Voltar ao início"
+  link: "Ver atividade no GitHub e LeetCode"
+  link_short: "Atividade"
   telemetry: "DADOS AO VIVO"
   sources: "// GITHUB & LEETCODE"
   github_title: "Histórico de Contribuições no GitHub"

@@ -8,7 +8,7 @@
   var dial = document.getElementById('current-floor-indicator');
   var lastId = null;
 
-  // Seções existentes na página (a home); some o atalho de seções ocultas, ex.: activity
+  // Seções existentes na página (a home); some o atalho de seções que não existem nela
   var ids = [];
   links.forEach(function (a) {
     var id = a.getAttribute('data-spy');

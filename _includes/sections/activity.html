@@ -7,7 +7,11 @@
 {% assign med_pct = lc.medium | times: 100.0 | divided_by: lc_total | round: 1 %}
 {% assign hard_pct = lc.hard | times: 100.0 | divided_by: lc_total | round: 1 %}
 
-<section id="activity" class="py-20 border-b border-neutral-800 space-y-12">
+<section id="activity" class="pt-8 pb-20 space-y-12">
+
+  <a href="{{ '/' | relative_url }}" class="inline-flex items-center gap-2 min-h-[44px] font-mono text-xs uppercase tracking-widest text-neutral-300 hover:text-[#F4E0A5] transition">
+    <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span> {{ ui.activity.back }}
+  </a>
 
   <div class="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-800 pb-6">
     <div class="space-y-2">
@@ -15,7 +19,7 @@
         <span class="w-1.5 h-1.5 bg-[#C5A059]"></span>
         <span>{{ ui.activity.kicker }}</span>
       </div>
-      <h2 class="font-headline text-3xl sm:text-4xl font-bold uppercase tracking-wider text-white">{{ ui.activity.title }}</h2>
+      <h1 class="font-headline text-3xl sm:text-4xl font-bold uppercase tracking-wider text-white">{{ ui.activity.title }}</h1>
     </div>
     <div class="font-mono text-xs text-neutral-300">{{ ui.activity.sources }}</div>
   </div>
@@ -30,7 +34,7 @@
           <div class="flex items-center gap-3">
             <span class="material-symbols-outlined text-[#F4E0A5] text-2xl" aria-hidden="true">terminal</span>
             <div>
-              <h3 class="font-headline text-lg sm:text-xl font-bold text-white uppercase tracking-wide">{{ ui.activity.github_title }}</h3>
+              <h2 class="font-headline text-lg sm:text-xl font-bold text-white uppercase tracking-wide">{{ ui.activity.github_title }}</h2>
               <span class="font-mono text-[11px] text-neutral-300 uppercase tracking-wider">@{{ gh.username }} • {{ ui.activity.github_period }}</span>
             </div>
           </div>
@@ -89,7 +93,7 @@
           <div class="flex items-center gap-3">
             <span class="material-symbols-outlined text-[#F4E0A5] text-2xl" aria-hidden="true">code_blocks</span>
             <div>
-              <h3 class="font-headline text-lg sm:text-xl font-bold text-white uppercase tracking-wide">{{ ui.activity.leetcode_title }}</h3>
+              <h2 class="font-headline text-lg sm:text-xl font-bold text-white uppercase tracking-wide">{{ ui.activity.leetcode_title }}</h2>
               <span class="font-mono text-[11px] text-neutral-300 uppercase tracking-wider">{{ ui.activity.leetcode_subtitle }}</span>
             </div>
           </div>
@@ -142,7 +146,7 @@
     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 pb-4">
       <div>
         <span class="font-mono text-[11px] text-[#F4E0A5] uppercase tracking-widest font-bold block">{{ ui.activity.languages_kicker }}</span>
-        <h3 class="font-headline text-xl font-bold text-white uppercase tracking-wide">{{ ui.activity.languages_title }}</h3>
+        <h2 class="font-headline text-xl font-bold text-white uppercase tracking-wide">{{ ui.activity.languages_title }}</h2>
       </div>
       <span class="font-mono text-xs text-neutral-300">{{ ui.activity.languages_sub }}</span>
     </div>

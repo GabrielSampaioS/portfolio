@@ -24,8 +24,6 @@ spec:
   - { label: "Atuação Atual:", value: "Clima Core" }
   - { label: "Formação Acadêmica:", value: "UNIVESP - Engenharia da Computação" }
   - { label: "Período Acadêmico:", value: "2023 — 2027" }
-spec_footer_left: "FICHA TÉCNICA // PIRACICABA"
-spec_footer_right: "PROPORÇÃO ÁUREA 1:1,618"
 
 # Navegação. label = botão do desktop, short = atalho do celular, floor = mostrador de "andar".
 hero_floor: "SAGUÃO // 00"
@@ -33,8 +31,7 @@ nav:
   - { id: experience, label: "01. Experiência", short: "Experiência", floor: "ANDAR 01 // EXPERIÊNCIA" }
   - { id: projects, label: "02. Projetos", short: "Projetos", floor: "ANDAR 02 // PROJETOS" }
   - { id: skills, label: "03. Stack", short: "Stack", floor: "ANDAR 03 // STACK" }
-  - { id: activity, label: "04. Atividade", short: "Atividade", floor: "ANDAR 04 // ATIVIDADE" }
-  - { id: contact, label: "05. Contato", short: "Contato", floor: "COBERTURA // 05", cta: true }
+  - { id: contact, label: "04. Contato", short: "Contato", floor: "COBERTURA // 04", cta: true }
 
 # Narrativa da seção de experiência
 narrative_title: "TRAJETÓRIA PROFISSIONAL DA INSTRUMENTAÇÃO À ENGENHARIA DE SOFTWARE"

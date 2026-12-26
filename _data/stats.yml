@@ -1,4 +1,4 @@
-# show: false oculta a seção "Atividade" inteira (e o atalho dela no menu).
+# Dados da página /atividade/ (atividade.html). show: false remove os links para ela.
 show: true
 
 # GitHub: dados REAIS, buscados pelo navegador (assets/js/github.js).
