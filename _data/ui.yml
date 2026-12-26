@@ -55,9 +55,8 @@ projects:
 skills:
   kicker: "ESPECIFICAÇÕES // MÓDULOS DE COMPETÊNCIA"
   title: "Competências Técnicas & Stack"
-  note: "SEM PERCENTUAIS ARBITRÁRIOS"
-  principal_heading: "Foco principal: Backend"
-  complementar_heading: "Conhecimentos complementares"
+  prev: "Competências anteriores"
+  next: "Próximas competências"
   used_in: "Evidência:"
   studying: "Em estudo (planejado nos projetos, ainda não aplicado):"
 

@@ -273,6 +273,25 @@ html {
   white-space: pre;
 }
 
+/* ---------- Carrossel (competências): rolagem nativa com encaixe; setas em carousel.js ---------- */
+.carousel {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 1.5rem;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  padding: 6px 6px 2rem; scroll-padding: 0 6px; margin: 0 -6px;
+}
+.carousel > li { scroll-snap-align: start; min-width: 0; }
+@media (min-width: 768px) { .carousel { grid-auto-columns: calc((100% - 1.5rem) / 2); } }
+@media (min-width: 1024px) { .carousel { grid-auto-columns: calc((100% - 3rem) / 3); } }
+.carousel-nav { display: flex; align-items: center; gap: .5rem; }
+.carousel-nav[hidden] { display: none; }
+.carousel-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D4D4D4; margin-right: .75rem; font-variant-numeric: tabular-nums; }
+.carousel-nav button {
+  width: 44px; height: 44px; font-size: 18px; color: var(--brass-light); cursor: pointer;
+  border: 1px solid rgba(197, 160, 89, 0.5); background: #0f0e0c; transition: border-color .2s, color .2s;
+}
+.carousel-nav button:hover:not(:disabled) { border-color: var(--brass-light); color: #FFFFFF; }
+.carousel-nav button:disabled { opacity: .35; cursor: default; }
+
 /* ---------- Páginas de projeto ----------
    Leitura contínua: abertura, capítulos numerados ligados por um fio de latão e o próximo projeto.
    Moldura (bw-frame) só no destaque da abertura; o resto é texto aberto, separado por espaço e filetes. */
