@@ -27,6 +27,30 @@
       });
     });
 
+    // Arrastar com o mouse (no toque, o navegador já faz isso)
+    var drag = null;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: track.scrollLeft };
+      e.preventDefault(); // evita selecionar o texto dos cards
+      track.setPointerCapture(e.pointerId);
+      track.classList.add('is-dragging');
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (drag) track.scrollLeft = drag.left - (e.clientX - drag.x);
+    });
+    function drop(e) {
+      if (!drag) return;
+      var moved = drag.x - e.clientX;
+      var start = Math.round(drag.left / step());
+      var cards = Math.abs(moved) < 40 ? 0 : Math.sign(moved) * Math.max(1, Math.round(Math.abs(moved) / step()));
+      drag = null;
+      track.scrollTo({ left: (start + cards) * step(), behavior: calm.matches ? 'auto' : 'smooth' });
+      window.setTimeout(function () { if (!drag) track.classList.remove('is-dragging'); }, 500);
+    }
+    track.addEventListener('pointerup', drop);
+    track.addEventListener('pointercancel', drop);
+
     var ticking = false;
     function queue() {
       if (ticking) return;

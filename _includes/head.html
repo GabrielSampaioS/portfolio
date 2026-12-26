@@ -20,11 +20,12 @@
 
   <!-- Tailwind via CDN (funciona no GitHub Pages sem build). A config fica em assets/js/tailwind.config.js -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="{{ '/assets/js/tailwind.config.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/tailwind.config.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <!-- ?v= muda a cada publicação: o navegador nunca mistura página nova com CSS/JS antigo em cache -->
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>

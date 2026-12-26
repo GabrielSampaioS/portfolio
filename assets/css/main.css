@@ -279,6 +279,8 @@ html {
   overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   padding: 6px 6px 2rem; scroll-padding: 0 6px; margin: 0 -6px;
 }
+.carousel.is-dragging { scroll-snap-type: none; }
+@media (hover: hover) and (pointer: fine) { .carousel { cursor: grab; } .carousel.is-dragging { cursor: grabbing; } }
 .carousel > li { scroll-snap-align: start; min-width: 0; }
 @media (min-width: 768px) { .carousel { grid-auto-columns: calc((100% - 1.5rem) / 2); } }
 @media (min-width: 1024px) { .carousel { grid-auto-columns: calc((100% - 3rem) / 3); } }
