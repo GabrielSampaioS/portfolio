@@ -1,45 +1,179 @@
 {% comment %} Trepadeira do cartão de ficha técnica (hero) (decorativo, aria-hidden) {% endcomment %}
             <div class="absolute -bottom-2 -left-3 w-40 h-56 pointer-events-none select-none z-0 opacity-80">
-              <svg viewBox="0 0 160 220" class="w-full h-full overflow-visible filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]" aria-hidden="true">
+              <svg viewBox="0 0 160 220" class="w-full h-full overflow-visible filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]" shape-rendering="geometricPrecision" aria-hidden="true">
                 <defs>
+                  <!-- Original Palette Preserved -->
                   <linearGradient id="heroVineGrad" x1="0%" y1="100%" x2="50%" y2="0%">
-                    <stop offset="0%" stop-color="#0a1d13"></stop>
-                    <stop offset="50%" stop-color="#1e4632"></stop>
-                    <stop offset="100%" stop-color="#2d5e45"></stop>
+                    <stop offset="0%" stop-color="#0a1d13" />
+                    <stop offset="50%" stop-color="#1e4632" />
+                    <stop offset="100%" stop-color="#2d5e45" />
                   </linearGradient>
                   <linearGradient id="heroGold" x1="0%" y1="100%" x2="0%" y2="0%">
-                    <stop offset="0%" stop-color="#735722" stop-opacity="0.3"></stop>
-                    <stop offset="60%" stop-color="#C5A059" stop-opacity="0.8"></stop>
-                    <stop offset="100%" stop-color="#F4E0A5" stop-opacity="0.95"></stop>
+                    <stop offset="0%" stop-color="#735722" stop-opacity="0.3" />
+                    <stop offset="60%" stop-color="#C5A059" stop-opacity="0.8" />
+                    <stop offset="100%" stop-color="#F4E0A5" stop-opacity="0.95" />
                   </linearGradient>
-                </defs>
-                <!-- Climbing Boughs -->
-                <path d="M 10 215 C 30 180, 20 140, 45 105 C 65 75, 45 40, 75 15" fill="none" stroke="url(#heroVineGrad)" stroke-width="2.2" stroke-linecap="round"></path>
-                <path d="M 10 215 C 30 180, 20 140, 45 105 C 65 75, 45 40, 75 15" fill="none" stroke="url(#heroGold)" stroke-width="0.6" stroke-dasharray="6 5"></path>
-                <path d="M 25 210 C 15 165, 55 125, 30 85 C 18 65, 35 35, 55 20" fill="none" stroke="#143625" stroke-width="1.3" stroke-linecap="round" opacity="0.75"></path>
+                  <linearGradient id="heroGoldHorizontal" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#735722" stop-opacity="0.35" />
+                    <stop offset="60%" stop-color="#C5A059" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#F4E0A5" stop-opacity="0.95" />
+                  </linearGradient>
 
-                <!-- Delicate Leaves -->
+                  <!-- ============================================================== -->
+                  <!-- PRECISION ART DECO FACETED LEAF TEMPLATES (Canonical 30x14)    -->
+                  <!-- ============================================================== -->
+
+                  <!-- #2d5e45 (Level 0 Top Leaf) -->
+                  <g id="heroLeafSageDark">
+                    <path
+                      d="M 0 0 C 5 -5.2, 10 -8, 15.5 -7.2 C 21 -6.2, 26 -3.2, 30 0 C 26 3.2, 21 6.2, 15.5 7.2 C 10 8, 5 5.2, 0 0 Z"
+                      fill="#2d5e45"
+                      stroke="#091c13"
+                      stroke-width="0.55"
+                      stroke-linejoin="round"
+                      vector-effect="non-scaling-stroke"
+                    />
+                    <path d="M 1.2 0 L 29.2 0 C 25.4 3, 20.6 5.8, 15.5 6.8 C 10.2 7.4, 5.2 4.8, 1.2 0 Z" fill="#091c13" opacity="0.26" />
+                    <path d="M 5.5 0 L 12.5 -3.6 L 23 0 L 12.5 3.6 Z" fill="none" stroke="#347053" stroke-width="0.4" opacity="0.6" vector-effect="non-scaling-stroke" />
+                    <path d="M 1.5 0 L 28.5 0 M 10 0 L 14 -3.2 M 10 0 L 14 3.2" fill="none" stroke="url(#heroGoldHorizontal)" stroke-width="0.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                    <polygon points="29.5,0 31.2,-1.3 33,0 31.2,1.3" fill="#C5A059" opacity="0.9" />
+                    <circle cx="31.2" cy="0" r="1.05" fill="#F4E0A5" />
+                  </g>
+
+                  <!-- #1b4332 (Deep Forest Leaf) -->
+                  <g id="heroLeafDeep">
+                    <path
+                      d="M 0 0 C 5 -5.2, 10 -8, 15.5 -7.2 C 21 -6.2, 26 -3.2, 30 0 C 26 3.2, 21 6.2, 15.5 7.2 C 10 8, 5 5.2, 0 0 Z"
+                      fill="#1b4332"
+                      stroke="#091c13"
+                      stroke-width="0.55"
+                      stroke-linejoin="round"
+                      vector-effect="non-scaling-stroke"
+                    />
+                    <path d="M 1.2 0 L 29.2 0 C 25.4 3, 20.6 5.8, 15.5 6.8 C 10.2 7.4, 5.2 4.8, 1.2 0 Z" fill="#091c13" opacity="0.3" />
+                    <path d="M 5.5 0 L 12.5 -3.6 L 23 0 L 12.5 3.6 Z" fill="none" stroke="#2d5e45" stroke-width="0.4" opacity="0.55" vector-effect="non-scaling-stroke" />
+                    <path d="M 1.2 0 L 28 0" fill="none" stroke="#2d5e45" stroke-width="0.45" opacity="0.7" vector-effect="non-scaling-stroke" />
+                  </g>
+
+                  <!-- #204d38 (Mid-Deep Forest Leaf) -->
+                  <g id="heroLeafMid">
+                    <path
+                      d="M 0 0 C 5 -5.2, 10 -8, 15.5 -7.2 C 21 -6.2, 26 -3.2, 30 0 C 26 3.2, 21 6.2, 15.5 7.2 C 10 8, 5 5.2, 0 0 Z"
+                      fill="#204d38"
+                      stroke="#091c13"
+                      stroke-width="0.55"
+                      stroke-linejoin="round"
+                      vector-effect="non-scaling-stroke"
+                    />
+                    <path d="M 1.2 0 L 29.2 0 C 25.4 3, 20.6 5.8, 15.5 6.8 C 10.2 7.4, 5.2 4.8, 1.2 0 Z" fill="#091c13" opacity="0.28" />
+                    <path d="M 5.5 0 L 12.5 -3.6 L 23 0 L 12.5 3.6 Z" fill="none" stroke="#347053" stroke-width="0.4" opacity="0.55" vector-effect="non-scaling-stroke" />
+                    <path d="M 1.2 0 L 28 0" fill="none" stroke="#347053" stroke-width="0.45" opacity="0.7" vector-effect="non-scaling-stroke" />
+                  </g>
+
+                  <!-- #347053 (Bright Emerald Leaf) -->
+                  <g id="heroLeafBright">
+                    <path
+                      d="M 0 0 C 5 -5.2, 10 -8, 15.5 -7.2 C 21 -6.2, 26 -3.2, 30 0 C 26 3.2, 21 6.2, 15.5 7.2 C 10 8, 5 5.2, 0 0 Z"
+                      fill="#347053"
+                      stroke="#091c13"
+                      stroke-width="0.55"
+                      stroke-linejoin="round"
+                      vector-effect="non-scaling-stroke"
+                    />
+                    <path d="M 1.2 0 L 29.2 0 C 25.4 3, 20.6 5.8, 15.5 6.8 C 10.2 7.4, 5.2 4.8, 1.2 0 Z" fill="#091c13" opacity="0.24" />
+                    <path d="M 5.5 0 L 12.5 -3.6 L 23 0 L 12.5 3.6 Z" fill="none" stroke="#2d5e45" stroke-width="0.4" opacity="0.6" vector-effect="non-scaling-stroke" />
+                    <path d="M 1.2 0 L 28 0" fill="none" stroke="#1e4632" stroke-width="0.45" opacity="0.75" vector-effect="non-scaling-stroke" />
+                  </g>
+
+                  <!-- #347053 with Gold Filigree & Diamond Tip -->
+                  <g id="heroLeafBrightGold">
+                    <use href="#heroLeafBright" />
+                    <path d="M 1.5 0 L 28.5 0 M 10 0 L 14 -3.2 M 10 0 L 14 3.2" fill="none" stroke="url(#heroGoldHorizontal)" stroke-width="0.45" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                    <polygon points="29.5,0 31.2,-1.3 33,0 31.2,1.3" fill="#C5A059" opacity="0.9" />
+                    <circle cx="31.2" cy="0" r="1.05" fill="#F4E0A5" />
+                  </g>
+                </defs>
+
+                <!-- ================================================================== -->
+                <!-- CLIMBING BOUGHS                                                    -->
+                <!-- ================================================================== -->
+                <!-- Subtle under-shadow for primary bough -->
+                <path
+                  d="M 10 215 C 30 180, 20 140, 45 105 C 65 75, 45 40, 75 15"
+                  fill="none"
+                  stroke="#091c13"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                  opacity="0.7"
+                />
+                <!-- Primary bough -->
+                <path
+                  d="M 10 215 C 30 180, 20 140, 45 105 C 65 75, 45 40, 75 15"
+                  fill="none"
+                  stroke="url(#heroVineGrad)"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <!-- Gold filigree along primary bough -->
+                <path
+                  d="M 10 215 C 30 180, 20 140, 45 105 C 65 75, 45 40, 75 15"
+                  fill="none"
+                  stroke="url(#heroGold)"
+                  stroke-width="0.65"
+                  stroke-dasharray="6 5"
+                  stroke-linecap="round"
+                />
+                <!-- Secondary intertwined runner -->
+                <path
+                  d="M 25 210 C 15 165, 55 125, 30 85 C 18 65, 35 35, 55 20"
+                  fill="none"
+                  stroke="#143625"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  opacity="0.82"
+                />
+
+                <!-- Art Deco Node Collar at main mid inflection (45, 105) -->
+                <g transform="translate(45, 105)">
+                  <polygon points="0,-3.2 2.2,0 0,3.2 -2.2,0" fill="#141414" stroke="#C5A059" stroke-width="0.6" />
+                  <circle cx="0" cy="0" r="1.4" fill="#141414" stroke="#C5A059" stroke-width="0.65" />
+                  <circle cx="0" cy="0" r="0.55" fill="#F4E0A5" />
+                </g>
+
+                <!-- ================================================================== -->
+                <!-- DELICATE FACETED ART DECO LEAVES                                   -->
+                <!-- ================================================================== -->
+
                 <!-- Level 0 (Top) -->
-                <path d="M 75 15 Q 92 10 102 22 Q 85 30 73 18 Z" fill="#2d5e45" stroke="#091c13" stroke-width="0.5"></path>
-                <path d="M 75 15 Q 90 12 100 21" fill="none" stroke="url(#heroGold)" stroke-width="0.5"></path>
-                <circle cx="103" cy="22" r="1.3" fill="#F4E0A5"></circle>
+                <use href="#heroLeafSageDark" transform="translate(74, 16) rotate(12) scale(0.96)" />
 
                 <!-- Level 1 -->
-                <path d="M 55 35 Q 35 30 25 42 Q 42 50 56 38 Z" fill="#1b4332" stroke="#091c13" stroke-width="0.5"></path>
-                <path d="M 45 55 Q 65 50 74 62 Q 58 72 44 58 Z" fill="#347053" stroke="#091c13" stroke-width="0.5"></path>
-                <circle cx="75" cy="62" r="1.2" fill="#F4E0A5"></circle>
+                <use href="#heroLeafDeep" transform="translate(55, 36) rotate(168) scale(1.0)" />
+                <use href="#heroLeafBrightGold" transform="translate(45, 56) rotate(12) scale(1.0)" />
 
                 <!-- Level 2 -->
-                <path d="M 38 85 Q 18 80 12 94 Q 28 102 40 88 Z" fill="#1b4332" stroke="#091c13" stroke-width="0.5"></path>
-                <path d="M 45 105 Q 70 100 80 114 Q 60 124 44 108 Z" fill="#347053" stroke="#091c13" stroke-width="0.5"></path>
-                <circle cx="81" cy="114" r="1.3" fill="#F4E0A5"></circle>
+                <use href="#heroLeafDeep" transform="translate(39, 86) rotate(164) scale(0.95)" />
+                <use href="#heroLeafBrightGold" transform="translate(45, 106) rotate(14) scale(1.18)" />
 
                 <!-- Level 3 -->
-                <path d="M 28 135 Q 8 130 2 144 Q 18 152 30 138 Z" fill="#204d38" stroke="#091c13" stroke-width="0.5"></path>
-                <path d="M 32 155 Q 55 150 64 164 Q 46 174 30 158 Z" fill="#347053" stroke="#091c13" stroke-width="0.5"></path>
+                <use href="#heroLeafMid" transform="translate(29, 136) rotate(162) scale(0.94)" />
+                <use href="#heroLeafBright" transform="translate(31, 156) rotate(14) scale(1.12)" />
 
-                <!-- Base Clusters -->
-                <path d="M 18 185 Q 42 180 50 196 Q 32 205 16 188 Z" fill="#1b4332" stroke="#091c13" stroke-width="0.5"></path>
-                <circle cx="10" cy="215" r="2.2" fill="#141414" stroke="#C5A059" stroke-width="1"></circle>
+                <!-- Base Cluster -->
+                <use href="#heroLeafDeep" transform="translate(17, 186) rotate(16) scale(1.12)" />
+
+                <!-- ================================================================== -->
+                <!-- ARCHITECTURAL BASE MOUNTS & ART DECO FINIALS                       -->
+                <!-- ================================================================== -->
+                <g>
+                  <!-- Primary Base Medallion (10, 215) -->
+                  <polygon points="10,208 14.5,215 10,220 5.5,215" fill="#141414" stroke="#C5A059" stroke-width="0.7" />
+                  <circle cx="10" cy="215" r="2.6" fill="#141414" stroke="#C5A059" stroke-width="1" />
+                  <circle cx="10" cy="215" r="0.9" fill="#F4E0A5" />
+
+                  <!-- Secondary Runner Base Stud (25, 210) -->
+                  <circle cx="25" cy="210" r="1.5" fill="#141414" stroke="#C5A059" stroke-width="0.7" />
+                  <circle cx="25" cy="210" r="0.55" fill="#F4E0A5" />
+                </g>
               </svg>
             </div>
