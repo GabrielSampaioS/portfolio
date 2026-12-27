@@ -4,167 +4,259 @@
     <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-2/3 h-24 bg-gradient-to-t from-[#143625]/20 via-[#0a1d13]/10 to-transparent blur-xl pointer-events-none"></div>
 
     <div class="w-full max-w-7xl mx-auto px-6 relative z-20">
-      <svg viewBox="0 0 1200 130" class="w-full h-24 sm:h-28 md:h-32 overflow-visible filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] opacity-95" preserveAspectRatio="none" aria-hidden="true">
+      <svg viewBox="0 0 1200 130" class="w-full h-24 sm:h-28 md:h-32 overflow-visible filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] opacity-95" preserveAspectRatio="none" shape-rendering="geometricPrecision" aria-hidden="true">
         <defs>
+          <!-- Original Malachite, Emerald, Sage & Gold Palette Preserved -->
           <linearGradient id="gardenTrunk" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#2a5c42"></stop>
-            <stop offset="40%" stop-color="#1d4531"></stop>
-            <stop offset="80%" stop-color="#0f291c"></stop>
-            <stop offset="100%" stop-color="#050e09"></stop>
+            <stop offset="0%" stop-color="#2a5c42" />
+            <stop offset="40%" stop-color="#1d4531" />
+            <stop offset="80%" stop-color="#0f291c" />
+            <stop offset="100%" stop-color="#050e09" />
           </linearGradient>
-
           <linearGradient id="gardenTrunkAlt" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#3b7a57"></stop>
-            <stop offset="40%" stop-color="#2b5e43"></stop>
-            <stop offset="80%" stop-color="#193d2b"></stop>
-            <stop offset="100%" stop-color="#081810"></stop>
+            <stop offset="0%" stop-color="#3b7a57" />
+            <stop offset="40%" stop-color="#2b5e43" />
+            <stop offset="80%" stop-color="#193d2b" />
+            <stop offset="100%" stop-color="#081810" />
           </linearGradient>
-
           <linearGradient id="leafDark" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#1f4430"></stop>
-            <stop offset="60%" stop-color="#10281c"></stop>
-            <stop offset="100%" stop-color="#07130d"></stop>
+            <stop offset="0%" stop-color="#1f4430" />
+            <stop offset="60%" stop-color="#10281c" />
+            <stop offset="100%" stop-color="#07130d" />
           </linearGradient>
-
           <linearGradient id="leafEmerald" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#2e6449"></stop>
-            <stop offset="60%" stop-color="#183d2c"></stop>
-            <stop offset="100%" stop-color="#081710"></stop>
+            <stop offset="0%" stop-color="#2e6449" />
+            <stop offset="60%" stop-color="#183d2c" />
+            <stop offset="100%" stop-color="#081710" />
           </linearGradient>
-
           <linearGradient id="leafSage" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#3f7a5c"></stop>
-            <stop offset="60%" stop-color="#1f4a34"></stop>
-            <stop offset="100%" stop-color="#0c2016"></stop>
+            <stop offset="0%" stop-color="#3f7a5c" />
+            <stop offset="60%" stop-color="#1f4a34" />
+            <stop offset="100%" stop-color="#0c2016" />
+          </linearGradient>
+          <linearGradient id="goldVein" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F4E0A5" stop-opacity="0.9" />
+            <stop offset="50%" stop-color="#C5A059" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#735722" stop-opacity="0.3" />
+          </linearGradient>
+          <linearGradient id="goldVeinHorizontal" gradientUnits="userSpaceOnUse" x1="1.5" y1="0" x2="22.5" y2="0">
+            <stop offset="0%" stop-color="#735722" stop-opacity="0.35" />
+            <stop offset="50%" stop-color="#C5A059" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#F4E0A5" stop-opacity="0.95" />
           </linearGradient>
 
-          <linearGradient id="goldVein" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#F4E0A5" stop-opacity="0.9"></stop>
-            <stop offset="50%" stop-color="#C5A059" stop-opacity="0.7"></stop>
-            <stop offset="100%" stop-color="#735722" stop-opacity="0.3"></stop>
-          </linearGradient>
+          <!-- ============================================================== -->
+          <!-- PRECISION ART DECO GEOMETRIC LEAF & ORNAMENT TEMPLATES         -->
+          <!-- Canonical leaf: base at (0,0), sharp tip at (24,0)             -->
+          <!-- ============================================================== -->
+
+          <g id="friezeLeafDark">
+            <path
+              d="M 0 0 C 4 -4.6, 8 -7, 12.2 -6.4 C 16.8 -5.6, 20.8 -2.8, 24 0 C 20.8 2.8, 16.8 5.6, 12.2 6.4 C 8 7, 4 4.6, 0 0 Z"
+              fill="url(#leafDark)"
+              stroke="#06120c"
+              stroke-width="0.5"
+              stroke-linejoin="round"
+              vector-effect="non-scaling-stroke"
+            />
+            <path d="M 1 0 L 23.4 0 C 20.2 2.6, 16.4 5.2, 12.2 6 C 8 6.5, 4.2 4.2, 1 0 Z" fill="#07130d" opacity="0.32" />
+            <path d="M 4.5 0 L 10 -3.2 L 18.5 0 L 10 3.2 Z" fill="none" stroke="#1f4430" stroke-width="0.4" opacity="0.6" vector-effect="non-scaling-stroke" />
+            <path d="M 1 0 L 22.5 0" fill="none" stroke="#25543c" stroke-width="0.45" opacity="0.7" vector-effect="non-scaling-stroke" />
+          </g>
+
+          <g id="friezeLeafEmerald">
+            <path
+              d="M 0 0 C 4 -4.6, 8 -7, 12.2 -6.4 C 16.8 -5.6, 20.8 -2.8, 24 0 C 20.8 2.8, 16.8 5.6, 12.2 6.4 C 8 7, 4 4.6, 0 0 Z"
+              fill="url(#leafEmerald)"
+              stroke="#06120c"
+              stroke-width="0.5"
+              stroke-linejoin="round"
+              vector-effect="non-scaling-stroke"
+            />
+            <path d="M 1 0 L 23.4 0 C 20.2 2.6, 16.4 5.2, 12.2 6 C 8 6.5, 4.2 4.2, 1 0 Z" fill="#081710" opacity="0.3" />
+            <path d="M 4.5 0 L 10 -3.2 L 18.5 0 L 10 3.2 Z" fill="none" stroke="#2e6449" stroke-width="0.4" opacity="0.55" vector-effect="non-scaling-stroke" />
+            <path d="M 1 0 L 22.5 0" fill="none" stroke="#2e6449" stroke-width="0.45" opacity="0.75" vector-effect="non-scaling-stroke" />
+          </g>
+
+          <g id="friezeLeafSage">
+            <path
+              d="M 0 0 C 4 -4.6, 8 -7, 12.2 -6.4 C 16.8 -5.6, 20.8 -2.8, 24 0 C 20.8 2.8, 16.8 5.6, 12.2 6.4 C 8 7, 4 4.6, 0 0 Z"
+              fill="url(#leafSage)"
+              stroke="#06120c"
+              stroke-width="0.5"
+              stroke-linejoin="round"
+              vector-effect="non-scaling-stroke"
+            />
+            <path d="M 1 0 L 23.4 0 C 20.2 2.6, 16.4 5.2, 12.2 6 C 8 6.5, 4.2 4.2, 1 0 Z" fill="#0c2016" opacity="0.28" />
+            <path d="M 4.5 0 L 10 -3.2 L 18.5 0 L 10 3.2 Z" fill="none" stroke="#3f7a5c" stroke-width="0.4" opacity="0.55" vector-effect="non-scaling-stroke" />
+            <path d="M 1 0 L 22.5 0" fill="none" stroke="#3f7a5c" stroke-width="0.45" opacity="0.75" vector-effect="non-scaling-stroke" />
+          </g>
+
+          <!-- Gold-Veined & Gold-Tipped Variants -->
+          <g id="friezeLeafEmeraldGold">
+            <use href="#friezeLeafEmerald" />
+            <path d="M 1.5 0 L 22.5 0 M 8 0 L 11.5 -2.8 M 8 0 L 11.5 2.8" fill="none" stroke="url(#goldVeinHorizontal)" stroke-width="0.45" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+          </g>
+
+          <g id="friezeLeafSageGold">
+            <use href="#friezeLeafSage" />
+            <path d="M 1.5 0 L 22.5 0 M 8 0 L 11.5 -2.8 M 8 0 L 11.5 2.8" fill="none" stroke="url(#goldVeinHorizontal)" stroke-width="0.45" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+          </g>
+
+          <g id="friezeLeafDarkTip">
+            <use href="#friezeLeafDark" />
+            <path d="M 1.5 0 L 22.5 0" fill="none" stroke="url(#goldVeinHorizontal)" stroke-width="0.4" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            <polygon points="23.5,0 25,-1.2 26.5,0 25,1.2" fill="#C5A059" opacity="0.9" />
+            <circle cx="25" cy="0" r="0.9" fill="#F4E0A5" />
+          </g>
+
+          <g id="friezeLeafSageTip">
+            <use href="#friezeLeafSage" />
+            <path d="M 1.5 0 L 22.5 0" fill="none" stroke="url(#goldVeinHorizontal)" stroke-width="0.4" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            <polygon points="23.5,0 25,-1.1 26.5,0 25,1.1" fill="#C5A059" opacity="0.9" />
+            <circle cx="25" cy="0" r="0.85" fill="#F4E0A5" />
+          </g>
+
+          <!-- Art Deco Crest Finial (Top of clusters) -->
+          <g id="crestJewel">
+            <polygon points="0,-3.2 2.4,0 0,3.2 -2.4,0" fill="#141414" stroke="#C5A059" stroke-width="0.7" />
+            <circle cx="0" cy="0" r="1.4" fill="#141414" stroke="#C5A059" stroke-width="0.7" />
+            <circle cx="0" cy="0" r="0.65" fill="#F4E0A5" />
+          </g>
+
+          <!-- Art Deco Anchoring Studs (Baseline Frieze y=80) -->
+          <g id="studCenter">
+            <polygon points="0,-4.8 4.8,0 0,4.8 -4.8,0" fill="#141414" stroke="#C5A059" stroke-width="0.8" />
+            <circle cx="0" cy="0" r="2.5" fill="#141414" stroke="#C5A059" stroke-width="1" />
+            <circle cx="0" cy="0" r="0.9" fill="#F4E0A5" />
+          </g>
+          <g id="studInner">
+            <polygon points="0,-3.8 3.8,0 0,3.8 -3.8,0" fill="#141414" stroke="#C5A059" stroke-width="0.65" />
+            <circle cx="0" cy="0" r="2" fill="#141414" stroke="#C5A059" stroke-width="0.8" />
+            <circle cx="0" cy="0" r="0.7" fill="#F4E0A5" />
+          </g>
+          <g id="studFlank">
+            <polygon points="0,-3 3,0 0,3 -3,0" fill="#141414" stroke="#C5A059" stroke-width="0.55" />
+            <circle cx="0" cy="0" r="1.6" fill="#141414" stroke="#C5A059" stroke-width="0.7" />
+            <circle cx="0" cy="0" r="0.55" fill="#F4E0A5" />
+          </g>
+
+          <!-- Mirrored Inner Cluster Geometry (Defined once around x=0, y=80 for exact symmetry) -->
+          <g id="innerClusterLeft">
+            <path d="M 0 0 C -5 -20, 10 -40, 2 -62" fill="none" stroke="url(#gardenTrunk)" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M 0 0 C -5 -20, 10 -40, 2 -62" fill="none" stroke="url(#goldVein)" stroke-width="0.45" stroke-dasharray="4 4" opacity="0.75" />
+            <path d="M 0 0 C 5 18, -10 34, -4 45" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M 0 -12 C -20 -24, -28 -38, -22 -50" fill="none" stroke="#25543c" stroke-width="1" stroke-linecap="round" />
+            <!-- Upper Crest Leaves -->
+            <use href="#friezeLeafSage" transform="translate(2, -62) rotate(172) scale(0.88)" />
+            <use href="#friezeLeafEmerald" transform="translate(2, -62) rotate(8) scale(0.88)" />
+            <use href="#crestJewel" x="2" y="-62" />
+            <!-- Cascading Leaves over Footer -->
+            <use href="#friezeLeafDark" transform="translate(-2, 14) rotate(148) scale(1.05)" />
+            <use href="#friezeLeafEmerald" transform="translate(4, 22) rotate(32) scale(0.95)" />
+            <use href="#friezeLeafSageTip" transform="translate(-4, 40) rotate(132) scale(0.76)" />
+          </g>
+
+          <!-- Mirrored Flank Cluster Geometry (Defined once around x=0, y=80 for exact symmetry) -->
+          <g id="flankClusterLeft">
+            <path d="M 0 0 C -4 -18, 6 -36, 0 -56" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M 0 0 C 4 16, -8 30, -4 42" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.2" stroke-linecap="round" />
+            <!-- Upper Crest Leaves -->
+            <use href="#friezeLeafSage" transform="translate(0, -56) rotate(172) scale(0.72)" />
+            <use href="#friezeLeafDark" transform="translate(0, -56) rotate(8) scale(0.72)" />
+            <circle cx="0" cy="-56" r="1.1" fill="#141414" stroke="#C5A059" stroke-width="0.65" />
+            <circle cx="0" cy="-56" r="0.45" fill="#F4E0A5" />
+            <!-- Cascading Droplet Leaves -->
+            <use href="#friezeLeafEmerald" transform="translate(-3, 20) rotate(142) scale(0.86)" />
+            <use href="#friezeLeafDark" transform="translate(-4, 38) rotate(134) scale(0.62)" />
+          </g>
         </defs>
 
-        <!-- ============================================== -->
-        <!-- DELICATE ARCHITECTURAL BASELINE (FRIEZE)       -->
-        <!-- ============================================== -->
-        <line x1="0" y1="80" x2="1200" y2="80" stroke="#163827" stroke-width="1.2"></line>
-        <line x1="0" y1="78" x2="1200" y2="78" stroke="#C5A059" stroke-width="0.5" stroke-dasharray="6 5" opacity="0.6"></line>
+        <!-- ================================================================== -->
+        <!-- DELICATE ARCHITECTURAL BASELINE (FRIEZE)                           -->
+        <!-- ================================================================== -->
+        <line x1="0" y1="80" x2="1200" y2="80" stroke="#163827" stroke-width="1.2" />
+        <line x1="0" y1="78" x2="1200" y2="78" stroke="#C5A059" stroke-width="0.5" stroke-dasharray="6 5" opacity="0.65" />
 
-        <!-- ============================================== -->
-        <!-- RISING DELICATE SPROUTS & CASCADING TENDRILS   -->
-        <!-- (Flowing both upright and draping down past y=80 over footer) -->
-        <!-- ============================================== -->
+        <!-- ================================================================== -->
+        <!-- HORIZONTAL RUNNERS ALONG THE FRIEZE (Symmetrical Wave)             -->
+        <!-- ================================================================== -->
+        <path
+          d="M 0 80 C 75 74, 150 70, 225 78 C 300 86, 375 72, 450 82 C 525 84, 560 76, 600 80 C 640 76, 675 84, 750 82 C 825 72, 900 86, 975 78 C 1050 70, 1125 74, 1200 80"
+          fill="none"
+          stroke="#173e2a"
+          stroke-width="1.05"
+        />
+        <path
+          d="M 0 82 C 100 88, 200 74, 300 84 C 400 75, 500 87, 600 76 C 700 87, 800 75, 900 84 C 1000 74, 1100 88, 1200 82"
+          fill="none"
+          stroke="url(#goldVein)"
+          stroke-width="0.45"
+          stroke-dasharray="4 6"
+          opacity="0.72"
+        />
 
-        <!-- 1. CENTER CLUSTER (X: 520 - 680) -->
-        <!-- Upward central slender stem -->
-        <path d="M 600 80 C 598 55, 608 30, 600 12" fill="none" stroke="url(#gardenTrunk)" stroke-width="1.8" stroke-linecap="round"></path>
-        <path d="M 600 80 C 598 55, 608 30, 600 12" fill="none" stroke="url(#goldVein)" stroke-width="0.5" stroke-dasharray="5 5"></path>
+        <!-- ================================================================== -->
+        <!-- 1. CENTER CLUSTER (X: 520 - 680)                                   -->
+        <!-- ================================================================== -->
+        <g>
+          <!-- Upward central slender stem -->
+          <path d="M 600 80 C 598 55, 606 30, 600 12" fill="none" stroke="url(#gardenTrunk)" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M 600 80 C 598 55, 606 30, 600 12" fill="none" stroke="url(#goldVein)" stroke-width="0.5" stroke-dasharray="5 5" />
+          <!-- Downward cascading tendrils dropping over the footer line -->
+          <path d="M 600 80 C 594 95, 582 110, 588 122 C 592 127, 599 124, 597 116" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M 600 80 C 606 95, 618 110, 612 122 C 608 127, 601 124, 603 116" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.5" stroke-linecap="round" />
+          <!-- Upward lateral delicate sprigs -->
+          <path d="M 600 60 C 580 48, 568 34, 574 20" fill="none" stroke="#25543c" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M 600 60 C 620 48, 632 34, 626 20" fill="none" stroke="#25543c" stroke-width="1.2" stroke-linecap="round" />
 
-        <!-- Downward cascading tendrils dropping over the footer line (y=80 to y=118) -->
-        <path d="M 600 80 C 595 95, 580 110, 588 122 C 592 127, 600 124, 598 116" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.5" stroke-linecap="round"></path>
-        <path d="M 600 80 C 606 96, 622 108, 616 120 C 612 126, 604 123, 606 115" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.4" stroke-linecap="round"></path>
+          <!-- Center Leaves: Upper Crest -->
+          <use href="#friezeLeafSage" transform="translate(600, 12) rotate(174) scale(0.94)" />
+          <use href="#friezeLeafEmerald" transform="translate(600, 12) rotate(6) scale(0.94)" />
+          <use href="#crestJewel" x="600" y="11" />
 
-        <!-- Upward lateral delicate sprigs -->
-        <path d="M 600 62 C 580 50, 568 34, 574 20" fill="none" stroke="#25543c" stroke-width="1.2" stroke-linecap="round"></path>
-        <path d="M 600 52 C 620 42, 632 28, 626 16" fill="none" stroke="#25543c" stroke-width="1.2" stroke-linecap="round"></path>
+          <!-- Center Leaves: Cascading Drooping over Footer -->
+          <use href="#friezeLeafEmeraldGold" transform="translate(590, 92) rotate(146) scale(1.06)" />
+          <use href="#friezeLeafSageGold" transform="translate(610, 92) rotate(34) scale(1.06)" />
+          <use href="#friezeLeafDarkTip" transform="translate(588, 115) rotate(134) scale(0.94)" />
+          <use href="#friezeLeafDarkTip" transform="translate(612, 115) rotate(46) scale(0.94)" />
+        </g>
 
-        <!-- Center Leaves: Upper Crest -->
-        <path d="M 600 12 Q 588 4, 578 12 Q 589 19, 600 14 Z" fill="url(#leafSage)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 600 12 Q 612 4, 622 12 Q 611 19, 600 14 Z" fill="url(#leafEmerald)" stroke="#06120c" stroke-width="0.5"></path>
-        <circle cx="600" cy="11" r="1.6" fill="#141414" stroke="#C5A059" stroke-width="0.8"></circle>
-        <circle cx="600" cy="11" r="0.7" fill="#F4E0A5"></circle>
+        <!-- ================================================================== -->
+        <!-- 2 & 3. INNER CLUSTERS (X=400 & X=800, Exact Bilateral Mirror)      -->
+        <!-- ================================================================== -->
+        <use href="#innerClusterLeft" transform="translate(400, 80)" />
+        <use href="#innerClusterLeft" transform="translate(800, 80) scale(-1, 1)" />
 
-        <!-- Center Leaves: Cascading Drooping over Footer -->
-        <path d="M 590 92 Q 572 96, 568 106 Q 580 110, 592 98 Z" fill="url(#leafEmerald)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 590 92 Q 578 98, 570 106" fill="none" stroke="#C5A059" stroke-width="0.4" opacity="0.8"></path>
+        <!-- ================================================================== -->
+        <!-- 4 & 5. FAR FLANKS (X=200 & X=1000, Exact Bilateral Mirror)         -->
+        <!-- ================================================================== -->
+        <use href="#flankClusterLeft" transform="translate(200, 80)" />
+        <use href="#flankClusterLeft" transform="translate(1000, 80) scale(-1, 1)" />
 
-        <path d="M 610 94 Q 628 98, 632 108 Q 620 112, 608 100 Z" fill="url(#leafSage)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 610 94 Q 622 100, 630 108" fill="none" stroke="#C5A059" stroke-width="0.4" opacity="0.8"></path>
+        <!-- ================================================================== -->
+        <!-- 6. SMALL DELICATE LEAVES HANGING ALONG THE FRIEZE BORDER           -->
+        <!-- ================================================================== -->
+        <g>
+          <!-- X: 120 & 1080 -->
+          <use href="#friezeLeafDark" transform="translate(120, 80) rotate(106) scale(0.75)" />
+          <use href="#friezeLeafDark" transform="translate(1080, 80) rotate(74) scale(0.75)" />
+          <!-- X: 290 & 910 -->
+          <use href="#friezeLeafEmerald" transform="translate(290, 81) rotate(105) scale(0.78)" />
+          <use href="#friezeLeafEmerald" transform="translate(910, 81) rotate(75) scale(0.78)" />
+          <!-- X: 490 & 710 -->
+          <use href="#friezeLeafSageTip" transform="translate(490, 79) rotate(104) scale(0.8)" />
+          <use href="#friezeLeafSageTip" transform="translate(710, 79) rotate(76) scale(0.8)" />
+        </g>
 
-        <path d="M 588 116 Q 576 122, 572 130 Q 584 132, 591 121 Z" fill="url(#leafDark)" stroke="#06120c" stroke-width="0.5"></path>
-        <circle cx="572" cy="130" r="1" fill="#F4E0A5"></circle>
-
-        <path d="M 616 114 Q 628 120, 631 128 Q 620 131, 614 119 Z" fill="url(#leafDark)" stroke="#06120c" stroke-width="0.5"></path>
-        <circle cx="631" cy="128" r="1" fill="#F4E0A5"></circle>
-
-        <!-- 2. LEFT INNER CLUSTER (X: 360 - 440) -->
-        <path d="M 400 80 C 395 60, 410 40, 402 18" fill="none" stroke="url(#gardenTrunk)" stroke-width="1.6" stroke-linecap="round"></path>
-        <path d="M 400 80 C 405 98, 390 114, 396 125" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.3" stroke-linecap="round"></path>
-        <path d="M 400 68 C 380 56, 372 42, 378 30" fill="none" stroke="#25543c" stroke-width="1" stroke-linecap="round"></path>
-
-        <!-- Left Inner Leaves -->
-        <path d="M 402 18 Q 390 12, 382 20 Q 392 26, 402 20 Z" fill="url(#leafSage)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 402 18 Q 414 12, 422 20 Q 412 26, 402 20 Z" fill="url(#leafEmerald)" stroke="#06120c" stroke-width="0.5"></path>
-        <circle cx="402" cy="18" r="1.4" fill="#141414" stroke="#C5A059" stroke-width="0.8"></circle>
-
-        <!-- Cascading Leaves over footer (Left Inner) -->
-        <path d="M 398 94 Q 380 98, 376 108 Q 388 112, 400 100 Z" fill="url(#leafDark)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 404 102 Q 420 106, 424 116 Q 412 119, 402 107 Z" fill="url(#leafEmerald)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 396 120 Q 386 126, 384 133 Q 394 134, 399 124 Z" fill="url(#leafSage)" stroke="#06120c" stroke-width="0.5"></path>
-        <circle cx="384" cy="133" r="0.9" fill="#F4E0A5"></circle>
-
-        <!-- 3. RIGHT INNER CLUSTER (X: 760 - 840) -->
-        <path d="M 800 80 C 805 60, 790 40, 798 18" fill="none" stroke="url(#gardenTrunk)" stroke-width="1.6" stroke-linecap="round"></path>
-        <path d="M 800 80 C 795 98, 810 114, 804 125" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.3" stroke-linecap="round"></path>
-        <path d="M 800 68 C 820 56, 828 42, 822 30" fill="none" stroke="#25543c" stroke-width="1" stroke-linecap="round"></path>
-
-        <!-- Right Inner Leaves -->
-        <path d="M 798 18 Q 810 12, 818 20 Q 808 26, 798 20 Z" fill="url(#leafSage)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 798 18 Q 786 12, 778 20 Q 788 26, 798 20 Z" fill="url(#leafEmerald)" stroke="#06120c" stroke-width="0.5"></path>
-        <circle cx="798" cy="18" r="1.4" fill="#141414" stroke="#C5A059" stroke-width="0.8"></circle>
-
-        <!-- Cascading Leaves over footer (Right Inner) -->
-        <path d="M 802 94 Q 820 98, 824 108 Q 812 112, 800 100 Z" fill="url(#leafDark)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 796 102 Q 780 106, 776 116 Q 788 119, 798 107 Z" fill="url(#leafEmerald)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 804 120 Q 814 126, 816 133 Q 806 134, 801 124 Z" fill="url(#leafSage)" stroke="#06120c" stroke-width="0.5"></path>
-        <circle cx="816" cy="133" r="0.9" fill="#F4E0A5"></circle>
-
-        <!-- 4. FAR LEFT FLANK (X: 160 - 240) -->
-        <path d="M 200 80 C 196 62, 206 44, 200 24" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.4" stroke-linecap="round"></path>
-        <path d="M 200 80 C 204 96, 192 110, 196 122" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.2" stroke-linecap="round"></path>
-        <path d="M 200 24 Q 190 18, 184 26 Q 192 31, 200 26 Z" fill="url(#leafSage)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 200 24 Q 210 18, 216 26 Q 208 31, 200 26 Z" fill="url(#leafDark)" stroke="#06120c" stroke-width="0.5"></path>
-        <!-- Cascading Droplet Leaf -->
-        <path d="M 197 100 Q 182 104, 180 114 Q 190 117, 198 106 Z" fill="url(#leafEmerald)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 196 118 Q 188 123, 186 129 Q 194 130, 198 122 Z" fill="url(#leafDark)" stroke="#06120c" stroke-width="0.5"></path>
-
-        <!-- 5. FAR RIGHT FLANK (X: 960 - 1040) -->
-        <path d="M 1000 80 C 1004 62, 994 44, 1000 24" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.4" stroke-linecap="round"></path>
-        <path d="M 1000 80 C 996 96, 1008 110, 1004 122" fill="none" stroke="url(#gardenTrunkAlt)" stroke-width="1.2" stroke-linecap="round"></path>
-        <path d="M 1000 24 Q 1010 18, 1016 26 Q 1008 31, 1000 26 Z" fill="url(#leafSage)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 1000 24 Q 990 18, 984 26 Q 992 31, 1000 26 Z" fill="url(#leafDark)" stroke="#06120c" stroke-width="0.5"></path>
-        <!-- Cascading Droplet Leaf -->
-        <path d="M 1003 100 Q 1018 104, 1020 114 Q 1010 117, 1002 106 Z" fill="url(#leafEmerald)" stroke="#06120c" stroke-width="0.5"></path>
-        <path d="M 1004 118 Q 1012 123, 1014 129 Q 1006 130, 1002 122 Z" fill="url(#leafDark)" stroke="#06120c" stroke-width="0.5"></path>
-
-        <!-- 6. HORIZONTAL RUNNERS & DELICATE SPROUTS ALONG THE FRIEZE (Crossing above & below line) -->
-        <path d="M 50 78 C 150 70, 250 86, 350 74 C 450 84, 550 72, 650 82 C 750 72, 850 85, 950 74 C 1050 84, 1150 75, 1200 80" fill="none" stroke="#173e2a" stroke-width="1"></path>
-        <path d="M 0 82 C 100 88, 200 74, 300 84 C 400 75, 500 87, 600 76 C 700 86, 800 75, 900 85 C 1000 76, 1100 86, 1200 80" fill="none" stroke="url(#goldVein)" stroke-width="0.4" stroke-dasharray="4 6" opacity="0.7"></path>
-
-        <!-- Small delicate leaves along the runner line hanging downward onto the footer border -->
-        <!-- X: 120 -->
-        <path d="M 120 80 Q 112 90, 116 97 Q 124 93, 122 81 Z" fill="url(#leafDark)" stroke="#06120c" stroke-width="0.4"></path>
-        <!-- X: 290 -->
-        <path d="M 290 81 Q 282 92, 286 99 Q 294 95, 292 82 Z" fill="url(#leafEmerald)" stroke="#06120c" stroke-width="0.4"></path>
-        <!-- X: 490 -->
-        <path d="M 490 79 Q 482 90, 486 98 Q 494 94, 492 80 Z" fill="url(#leafSage)" stroke="#06120c" stroke-width="0.4"></path>
-        <circle cx="486" cy="98" r="0.8" fill="#F4E0A5"></circle>
-        <!-- X: 710 -->
-        <path d="M 710 79 Q 718 90, 714 98 Q 706 94, 708 80 Z" fill="url(#leafSage)" stroke="#06120c" stroke-width="0.4"></path>
-        <circle cx="714" cy="98" r="0.8" fill="#F4E0A5"></circle>
-        <!-- X: 910 -->
-        <path d="M 910 81 Q 918 92, 914 99 Q 906 95, 908 82 Z" fill="url(#leafEmerald)" stroke="#06120c" stroke-width="0.4"></path>
-        <!-- X: 1080 -->
-        <path d="M 1080 80 Q 1088 90, 1084 97 Q 1076 93, 1078 81 Z" fill="url(#leafDark)" stroke="#06120c" stroke-width="0.4"></path>
-
-        <!-- DELICATE ART DECO JEWELS / ANCHORING STUDS -->
-        <circle cx="600" cy="80" r="2.5" fill="#141414" stroke="#C5A059" stroke-width="1"></circle>
-        <circle cx="600" cy="80" r="0.9" fill="#F4E0A5"></circle>
-        <circle cx="400" cy="80" r="2" fill="#141414" stroke="#C5A059" stroke-width="0.8"></circle>
-        <circle cx="800" cy="80" r="2" fill="#141414" stroke="#C5A059" stroke-width="0.8"></circle>
-        <circle cx="200" cy="80" r="1.6" fill="#141414" stroke="#C5A059" stroke-width="0.7"></circle>
-        <circle cx="1000" cy="80" r="1.6" fill="#141414" stroke="#C5A059" stroke-width="0.7"></circle>
+        <!-- ================================================================== -->
+        <!-- ART DECO JEWELS / ANCHORING STUDS ALONG BASELINE                   -->
+        <!-- ================================================================== -->
+        <use href="#studCenter" x="600" y="80" />
+        <use href="#studInner" x="400" y="80" />
+        <use href="#studInner" x="800" y="80" />
+        <use href="#studFlank" x="200" y="80" />
+        <use href="#studFlank" x="1000" y="80" />
       </svg>
     </div>
   </div>
